@@ -1,0 +1,14 @@
+{
+  "open": ["Reader", "reader"],
+  "close": ["close"],
+  "read": ["read", "read_all", "decompress"],
+  "decompress": ["decompress_into"],
+  "seek": ["seek"],
+  "tell": ["tell"],
+  "skip": ["skip"],
+  "write_fd": ["write_to_fd"],
+  "build_index": ["build_index"],
+  "import_index": ["import_index"],
+  "export_index": ["export_index"],
+  "error": ["_check"]
+}
