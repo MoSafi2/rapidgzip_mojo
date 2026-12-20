@@ -1,6 +1,6 @@
 context:
   name: rapidgzip-mojo
-  version: "0.1.1"
+  version: "0.2.0"
 
 package:
   name: ${{ name }}
@@ -8,13 +8,13 @@ package:
 
 source:
   - path: .
-  - url: https://github.com/mxmlnkn/rapidgzip/archive/refs/tags/rapidgzip-v0.16.0.tar.gz
-    sha256: 1ac77e808b79ffbb3dbbbdded795d6a8c160d6d0ca295cd6d658f09af468160d
-    target_directory: rapidgzip
+  - url: https://github.com/mxmlnkn/rapidgzip/archive/refs/tags/rapidgzip-v0.17.0.tar.gz
+    sha256: 1421083c2a177ab8db41d21c33672b346ab2a7991d9d89578374f5564aa55280
+    target_directory: upstream
   # librapidarchive submodule (C++ headers live here; GitHub tarballs omit submodules)
-  - url: https://github.com/mxmlnkn/indexed_bzip2/archive/1221a30bb548b305a69e5715f2bc348ba37ac243.tar.gz
-    sha256: 1d5cb064430568b0e13c829d907f40e96581f17ba931271e3c7e78a9bdd9118b
-    target_directory: rapidgzip/librapidarchive
+  - url: https://github.com/mxmlnkn/librapidarchive/archive/25b1d9b6dc2d69f1d9805ce8d6708e592ea6fb4e.tar.gz
+    sha256: 9c61665481929a65773f0ef178b6551adec91c1c031dbf1c7ccd4cf6c2f2515a
+    target_directory: upstream/librapidarchive
 
 build:
   number: 0
@@ -26,23 +26,25 @@ requirements:
     - ${{ compiler("c") }}
     - ${{ compiler("cxx") }}
     - zlib
-    - mojo =0.26.2
+    - mojo ==1.3.0
 
   host:
     - zlib
 
   run:
-    - mojo =0.26.2
+    - mojo ==1.3.0
     - zlib
 
 tests:
   - script:
-      - mojo run -I $PREFIX/lib/mojo -L $PREFIX/lib $PREFIX/lib/mojo/test_rapidgzip.mojo
+      - bash scripts/test.sh "$PREFIX/lib" "$PREFIX/lib/mojo"
+    files:
+      source:
+        - scripts/test.sh
+        - tests/test_main.mojo
+        - tests/testdata/sample.gz
 
 about:
-  homepage: https://github.com/mxmlnkn/rapidgzip
+  homepage: https://github.com/MoSafi2/rapidgzip_mojo
   license: MIT
-  summary: Mojo FFI bindings for rapidgzip parallel gzip decompression
-  description: |
-    Mojo bindings for the rapidgzip C++ library via a thin C shim.
-    Provides RapidgzipFile, decompress_buffer, decompress_alloc, and index API.
+  summary: Parallel gzip and BGZF file and memory decompression for Mojo

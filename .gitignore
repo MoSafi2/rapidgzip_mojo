@@ -4,6 +4,7 @@
 *.dylib
 *.dll
 *.mojopkg
+*.mojoc
 
 # Pixi / Conda
 .pixi/
