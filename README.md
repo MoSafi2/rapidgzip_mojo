@@ -1,9 +1,10 @@
 # rapidgzip-mojo
 
-Read gzip and BGZF files or compressed bytes with Mojo 1.3.0 and
+Read gzip and BGZF files or compressed bytes with Mojo 1.3 or later and
 [rapidgzip 0.17.0](https://github.com/mxmlnkn/rapidgzip/releases/tag/rapidgzip-v0.17.0).
-The package contains a C++17 shared library, a generated low-level Mojo module
-and a high-level reader. Targets are Linux x86-64, Linux ARM64 and Apple Silicon.
+The package ships a compiled C++17 shared library and Mojo source for the
+generated bindings and high-level reader. Your installed Mojo compiler builds
+the bindings on import. Targets are Linux x86-64, Linux ARM64 and Apple Silicon.
 
 ## Stream a file
 

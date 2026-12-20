@@ -13,6 +13,10 @@ rapidgzip-mojo = { url = "file://$PWD/$2", sha256 = "$(shasum -a 256 "$2" | cut 
 TOML
 pixi install --manifest-path "$tmp/pixi.toml"
 prefix="$tmp/.pixi/envs/default"
+# Ensure imports use the consumer compiler, even when it differs from CI.
+test -f "$prefix/lib/mojo/rapidgzip/__init__.mojo"
+test -f "$prefix/lib/mojo/rapidgzip/raw.mojo"
+test ! -e "$prefix/lib/mojo/rapidgzip.mojoc"
 ext=so
 if [[ $(uname) == Darwin ]]; then ext=dylib; fi
 python3 scripts/check_symbols.py "$prefix/lib/librapidgzip_shim.$ext"
