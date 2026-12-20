@@ -62,6 +62,8 @@ jobs:
 
   upload-release:
     needs: build
+    permissions:
+      contents: write
     if: github.event_name == 'release' && github.event.action == 'published'
     runs-on: ubuntu-latest
     steps:
