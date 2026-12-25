@@ -1,6 +1,7 @@
 name: Build rapidgzip-mojo
 
 on:
+  workflow_call:
   pull_request:
   workflow_dispatch:
   push:
@@ -50,7 +51,7 @@ jobs:
         run: pixi build
 
       - name: Install artifact in isolation
-        run: bash scripts/installed.sh "${{ matrix.platform }}" rapidgzip-mojo-0.2.0-*.conda
+        run: bash scripts/installed.sh "${{ matrix.platform }}" rapidgzip-mojo-*.conda
       - uses: actions/upload-artifact@v4
         with:
           name: comparison-${{ matrix.platform }}

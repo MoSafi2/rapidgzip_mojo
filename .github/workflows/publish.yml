@@ -1,0 +1,41 @@
+name: Publish to Mojo Forge
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          run-install: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rapidgzip-mojo-conda-*
+          path: packages
+      - name: Verify all three packages before uploading
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          for platform in linux-64 linux-aarch64 osx-arm64; do
+            files=(packages/rapidgzip-mojo-conda-"$platform"/*.conda)
+            if [[ ${#files[@]} != 1 || ! -f ${files[0]} || ${files[0]##*/} != rapidgzip-mojo-"$version"-*.conda ]]; then
+              echo "::error::Expected one rapidgzip-mojo $version package for $platform"
+              exit 1
+            fi
+          done
+      - name: Upload tested packages with attestations
+        run: |
+          for package in packages/rapidgzip-mojo-conda-{linux-64,linux-aarch64,osx-arm64}/*.conda; do
+            pixi upload prefix --channel mojo-forge --generate-attestation --skip-existing "$package"
+          done

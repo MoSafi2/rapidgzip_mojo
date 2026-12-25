@@ -96,7 +96,7 @@ pixi run native
 pixi run test
 pixi run compare
 pixi build
-bash scripts/installed.sh linux-64 rapidgzip-mojo-0.2.0-*.conda
+bash scripts/installed.sh linux-64 rapidgzip-mojo-0.2.1-*.conda
 ```
 
 Use the matching platform in the last command, either `linux-64`,
@@ -155,3 +155,15 @@ executes the bindings on each native target.
 
 The supported surface is decompression. Compression, custom I/O callbacks,
 template extensions, codec internals and diagnostic tuning are excluded.
+
+## Publish to Mojo Forge
+
+Claim [rapidgzip-mojo on prefix.dev](https://prefix.dev/channels/mojo-forge/claim)
+for `MoSafi2/rapidgzip_mojo` and authorize `.github/workflows/publish.yml`.
+GitHub Actions uses OIDC without a stored API key.
+
+Update both versions in `pixi.toml` and the context version in `recipe.yaml`.
+Push a tag of the form `vMAJOR.MINOR.PATCH` on that commit. The workflow
+waits for all three native builds and installation tests, checks the package
+filenames against the tag, then uploads each artifact with an attestation.
+Rerunning the publish job skips packages already on Mojo Forge.
